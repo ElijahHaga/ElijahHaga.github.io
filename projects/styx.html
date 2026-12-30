@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <!--Importing some libraries that make the splides work--->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@latest/dist/css/splide.min.css">
+    <link rel="stylesheet" href="../docs/assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@latest/dist/js/splide.min.js"></script>
+    <script defer src="../app.js"></script>
+
+    <!--This helps define the webpage-->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+    <div class="hidden">
+        <p>
+            <font size="5" color="white">
+                <b>
+                    Custom VESC Project
+                </b>
+            </font>
+        </p>
+    </div>
+
+    <hr noshade size="4" color="#DEE4E1" width="95%" align="center" class="hidden" style="margin-bottom:40px; margin-top:10px"/>
+
+    <div class="hidden" style="width:95%; max-width:1200px; margin-bottom:40px;">
+        <iframe
+            src="styx_boards_assembly.html"
+            title="Interactive STYX board assembly"
+            loading="lazy"
+            style="display:block; width:100%; height:520px; border:1px solid #343434; border-radius:8px; background:#0f0f0f;"
+        ></iframe>
+    </div>
+
+    <div class="hidden" style="margin-top:20px">
+        <p>
+            <font size="3" color="white">
+                I am the captain of the MIT Combat Robotic Club's second 30-pound robot, KRATOS, which our previous club president designed 2 years ago. One of
+                the main issues I was left with to fix was the poor quality of the commercial motor controllers we were using.
+                The company that made them based their design on the open-source <a href="https://vesc-project.com/">VESC Project</a>, founded by Benjamin Vedder,
+                so over the summer between my Freshman and Sophomore years at MIT, I developed an improved version, which I call STYX after the greek river goddess, 
+                who was the mother of KRATOS. My motor controller can handle 300 Amps of continuous
+                current at 80V, while giving us more features than the base VESC design, such as Bluetooth, a built-in opto-isolator,
+                better shielding, safe power off of USB Type-C using an E-Fuse, and improved protective measures. I am still working on this project, fixing an issue with 
+                the previous version that caused the current sense amplifier to fail during operation with a heavy load. This project has taught me a lot, 
+                from giving me my first taste of RF design, to a lot of circuits troubleshooting, to controls and firmware. This is essentially 
+                a full product, designed and maintained soley by me, which has been a lot of work. However, as much pain and difficulty I've had getting this to work, 
+                it is my favorite project to date, and the one I am most proud of.
+            </font>
+        </p>
+    </div>
+
+    <div class="hidden">
+        <div id="carousel-vesc" class="splide" aria-label="STYX Pictures">
+            <div class="splide__track">
+                <ul class="splide__list">
+                    <li class="splide__slide">
+                        <img src="../docs/assets/STYX/STYX 3D Corner.png" height="500" width="500" alt="VESC 3D Corner" align="middle"/>
+                    </li>
+                    <li class="splide__slide">
+                        <img src="../docs/assets/STYX/VESC 3D Front.png" height="475" width="475" alt="VESC 3D Front" align="middle"/>
+                    </li>
+                    <li class="splide__slide">
+                        <img src="../docs/assets/STYX/VESC 3D Back.png" height="475" width="475" alt="VESC 3D Back" align="middle"/>
+                    </li>
+                    <li class="splide__slide">
+                        <img src="../docs/assets/STYX/VESC 2D Layout Front.png" height="475" width="475" alt="VESC 2D Layout Front" align="middle"/>
+                    </li>
+                    <li class="splide__slide">
+                        <img src="../docs/assets/STYX/VESC 2D Layout Back.png" height="475" width="475" alt="VESC 2D Layout Back" align="middle"/>
+                    </li>
+                    <li class="splide__slide">
+                        <img src="../docs/assets/STYX/VESC Main Schematic.png" height="600" width="600" alt="VESC 3D Back" align="middle"/>
+                    </li>
+                    <li class="splide__slide">
+                        <img src="../docs/assets/STYX/VESC STM32 Schematic.png" height="600" width="600" alt="VESC STM32 Schematic" align="middle"/>
+                    </li>
+                    <li class="splide__slide">
+                        <img src="../docs/assets/STYX/VESC nRF52832 Schematic.png" height="600" width="600" alt="VESC nRF52832 Schematic" align="middle"/>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
