@@ -102,20 +102,43 @@
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.25));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
     document.body.appendChild(renderer.domElement);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = false;
 
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x334155, 2));
-    const keyLight1 = new THREE.DirectionalLight(0xffffff, 3);
-    keyLight1.position.set(0.5, 0.8, 0.7);
-    scene.add(keyLight1);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.42));
 
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x334155, 2));
-    const keyLight2 = new THREE.DirectionalLight(0xffffff, 3);
-    keyLight2.position.set(0, -0.8, 0.7);
-    scene.add(keyLight2);
+    // Copy of KiCad's rendering setup
+    const cameraFill = new THREE.DirectionalLight(0xffffff, 0.42);
+    cameraFill.position.set(0.4, 0.5, 0.8);
+    scene.add(cameraFill);
+
+    const topFill = new THREE.DirectionalLight(0xffffff, 0.48);
+    topFill.position.set(0, 2.5, 0);
+    scene.add(topFill);
+
+    const bottomFill = new THREE.DirectionalLight(0xffffff, 0.48);
+    bottomFill.position.set(0, -2.5, 0);
+    scene.add(bottomFill);
+
+    const lightPositions = [
+      [1, 2.4, 1],
+      [-1, 2.4, 1],
+      [-1, 2.4, -1],
+      [1, 2.4, -1],
+      [1, -2.4, 1],
+      [-1, -2.4, 1],
+      [-1, -2.4, -1],
+      [1, -2.4, -1]
+    ];
+    lightPositions.forEach((position) => {
+      const light = new THREE.DirectionalLight(0xffffff, 0.34);
+      light.position.set(...position);
+      scene.add(light);
+    });
 
     // Units in the GLBs are meters
     const boardConfigs = [
@@ -133,7 +156,7 @@
         pos: [0, 0, 0],
         rot: [0, 0, 0]
       },
-      {
+      { 
         url: '../docs/assets/STYX/STYX_bus_cap_riser_board.glb',
         id: 'riser',
         name: 'Bus Capacitor Riser Board',
@@ -218,6 +241,25 @@
             const materials = Array.isArray(child.material)
               ? child.material
               : [child.material];
+            const sourceName = config.url.split('/').pop();
+            const solderMaskMaterials = {
+              'STYX_control_board_optimized.glb': ['mat_39', 'mat_41'],
+              'STYX_power_board_optimized.glb': ['mat_12', 'mat_13'],
+              'STYX_bus_cap_riser_board.glb': ['mat_11', 'mat_12'],
+              'STYX_connector_board.glb': ['mat_2', 'mat_3']
+            };
+
+            materials.forEach((material) => {
+              if ((solderMaskMaterials[sourceName] ?? []).includes(material.name)) {
+                material.color.setHex(0x23422e);
+                material.roughness = 0.78;
+                material.metalness = 0;
+                material.transparent = true;
+                material.opacity = 0.83;
+                material.depthWrite = false;
+                material.needsUpdate = true;
+              }
+            });
             child.userData.originalMaterial = Array.isArray(child.material)
               ? child.material.map((material) => material.clone())
               : child.material.clone();
