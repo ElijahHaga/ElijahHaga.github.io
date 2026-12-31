@@ -143,35 +143,35 @@
     // Units in the GLBs are meters
     const boardConfigs = [
       {
-        url: '../docs/assets/STYX/STYX_power_board_optimized.glb',
+        url: '../docs/assets/STYX/STYX_power_board_lossless.glb',
         id: 'power',
         name: 'Power Board',
         pos: [-0.026, -0.00485, 0.19],
         rot: [3.14159, 0, 0]
       },
       {
-        url: '../docs/assets/STYX/STYX_control_board.glb',
+        url: '../docs/assets/STYX/STYX_control_board_lossless.glb',
         id: 'control',
         name: 'Control Board',
         pos: [0, 0, 0],
         rot: [0, 0, 0]
       },
       { 
-        url: '../docs/assets/STYX/STYX_bus_cap_riser_board.glb',
+        url: '../docs/assets/STYX/STYX_bus_cap_riser_board_lossless.glb',
         id: 'riser',
         name: 'Bus Capacitor Riser Board',
         pos: [0.083, -0.185, 0.001],
         rot: [0, 0, 3.14159/2]
       },
       {
-        url: '../docs/assets/STYX/STYX_connector_board.glb',
+        url: '../docs/assets/STYX/STYX_connector_board_lossless.glb',
         id: 'connector-a',
         name: 'Connector Board A',
         pos: [0.0414, -0.054125, 0.1110445],
         rot: [-3.14159/2, 0, 0]
       },
       {
-        url: '../docs/assets/STYX/STYX_connector_board.glb',
+        url: '../docs/assets/STYX/STYX_connector_board_lossless.glb',
         id: 'connector-b',
         name: 'Connector Board B',
         pos: [0.0414, 0.04925, 0.0606],
@@ -243,13 +243,25 @@
               : [child.material];
             const sourceName = config.url.split('/').pop();
             const solderMaskMaterials = {
-              'STYX_control_board.glb': ['mat_39', 'mat_41'],
-              'STYX_power_board_optimized.glb': ['mat_12', 'mat_13'],
-              'STYX_bus_cap_riser_board.glb': ['mat_11', 'mat_12'],
-              'STYX_connector_board.glb': ['mat_2', 'mat_3']
+              'STYX_control_board_lossless.glb': ['mat_39', 'mat_41'],
+              'STYX_power_board_lossless.glb': ['mat_12', 'mat_14'],
+              'STYX_bus_cap_riser_board_lossless.glb': ['mat_11', 'mat_13'],
+              'STYX_connector_board_lossless.glb': ['mat_2', 'mat_4']
             };
 
             materials.forEach((material) => {
+              if (
+                sourceName === 'STYX_control_board_lossless.glb'
+                && material.name === 'mat_37'
+              ) {
+                material.side = THREE.FrontSide;
+                material.transparent = false;
+                material.opacity = 1;
+                material.depthWrite = true;
+                material.alphaTest = 0.5;
+                material.needsUpdate = true;
+              }
+
               if ((solderMaskMaterials[sourceName] ?? []).includes(material.name)) {
                 material.color.setHex(0x23422e);
                 material.roughness = 0.78;
