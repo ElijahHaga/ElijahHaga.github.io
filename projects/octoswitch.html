@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <!--Importing some libraries that make the splides work--->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@latest/dist/css/splide.min.css">
+    <link rel="stylesheet" href="../docs/assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@latest/dist/js/splide.min.js"></script>
+    <script defer src="../app.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+    <div class="hidden">
+        <p>
+            <font size="5" color="white">
+                <b>
+                    Octoswitch - Custom Network Switch
+                </b>
+            </font>
+        </p>
+    </div>
+
+    <hr noshade size="4" color="#DEE4E1" width="95%" align="center" class="hidden" style="margin-bottom:40px; margin-top:10px"/>
+
+    <div class="hidden" style="width:95%; max-width:1700px; margin-bottom:40px;">
+        <iframe
+            src="octoswitch_board.html"
+            title="Interactive Octoswitch board assembly"
+            loading="lazy"
+            style="display:block; width:100%; height:650px; border:1px solid #343434; border-radius:8px; background:#0f0f0f;"
+        ></iframe>
+    </div>
+
+    <div class="hidden" style="margin-top:20px">
+        <p>
+            <font size="3" color="white">
+                In my Junior year at MIT I have gotten into networking and made my own homelab. 
+                I needed a network switch to link all of my devices together, and an old friend 
+                of mine had designed one and had it fabricated before he left, so I got his design 
+                working in an afternoon and re-designed it to fit my needs. I made a few significant changes, 
+                such as fixing the buck regulator on the input, changing the routing of the ports from T568A to 
+                T568B (I don't know why my friend designed them as T568A originally, he's a bit eccentric), 
+                and designing a logo for the board, which can be seen below. 
+            </font>
+        </p>
+    </div>
+
+    <div class="hidden">
+        <div id="carousel-octoswitch" class="splide" aria-label="Octoswitch Pictures">
+            <div class="splide__track">
+                <ul class="splide__list">
+                    <li class="splide__slide">
+                        <img src="../docs/assets/Octoswitch/Octoswitch 3D Corner.png" height="500" width="500" alt="Octoswitch 3D Corner" align="middle"/>
+                    </li>
+                    <li class="splide__slide">
+                        <img src="../docs/assets/Octoswitch/Octopus_Scaled.png" height="500" width="500" alt="Pixel Art Octopus Logo" align="middle"/>
+                    </li>
+                    <li class="splide__slide">
+                        <img src="../docs/assets/Octoswitch/Octoswitch 3D Front.png" height="475" width="475" alt="Octoswitch 3D Front" align="middle"/>
+                    </li>
+                    <li class="splide__slide">
+                        <img src="../docs/assets/Octoswitch/Octoswitch 3D Back.png" height="475" width="475" alt="Octoswitch 3D Back" align="middle"/>
+                    </li>
+                    <li class="splide__slide">
+                        <img src="../docs/assets/Octoswitch/Octoswitch 2D Layout Front.png" height="475" width="475" alt="Octoswitch 2D Layout Front" align="middle"/>
+                    </li>
+                    <li class="splide__slide">
+                        <img src="../docs/assets/Octoswitch/Octoswitch 2D Layout Back.png" height="475" width="475" alt="Octoswitch 2D Layout Back" align="middle"/>
+                    </li>
+                    <li class="splide__slide">
+                        <img src="../docs/assets/Octoswitch/Octoswitch Schematic.png" height="600" width="600" alt="Octoswitch 3D Back" align="middle"/>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
